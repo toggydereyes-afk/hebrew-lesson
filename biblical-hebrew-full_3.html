@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библийн Еврей Хэл</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;
+  --dark:#4A3728;--dark2:#5A4535;--dark3:#6B5542;
+  --cream:#F5EED8;--cream2:#EDE3C4;--cream-bg:#F0E9D2;
+  --muted:#8A7E62;--muted-dark:#6B5F3E;
+  --ok:#4A8C5C;--bad:#8C3A3A;--r:12px;
+  --text-body:#3A3020;--text-sec:#5A4E32;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--cream-bg);color:var(--text-body);min-height:100vh;}
+
+/* NAV — dark */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.5rem;border-bottom:1px solid rgba(201,168,76,0.3);background:var(--dark);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-heb{font-size:18px;color:var(--gold);letter-spacing:4px;direction:rtl;}
+.logo-mn{font-family:'Cinzel',serif;font-size:12px;color:var(--cream2);letter-spacing:2px;}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;}
+.tab{padding:5px 12px;border:none;background:transparent;color:rgba(201,168,76,0.5);font-family:'EB Garamond',serif;font-size:13px;cursor:pointer;border-radius:6px;transition:all 0.2s;}
+.tab:hover,.tab.on{background:rgba(201,168,76,0.15);color:var(--gold);}
+.badge{background:rgba(201,168,76,0.2);border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:99px;font-size:12px;font-family:'Cinzel',serif;}
+
+/* HERO — dark */
+.hero{text-align:center;padding:3.5rem 2rem 3rem;position:relative;overflow:hidden;background:var(--dark);}
+.hero-bg{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:120px;color:rgba(201,168,76,0.04);direction:rtl;white-space:nowrap;pointer-events:none;letter-spacing:-4px;}
+.hero-heb{font-size:clamp(40px,7vw,72px);color:var(--gold);direction:rtl;letter-spacing:6px;line-height:1.1;margin-bottom:0.75rem;position:relative;}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(16px,3vw,26px);color:#fff;font-weight:600;margin-bottom:0.4rem;}
+.hero-sub{color:rgba(201,168,76,0.6);font-size:15px;font-style:italic;}
+.hero-div{width:60px;height:1px;background:var(--gold);margin:1.25rem auto;opacity:0.4;}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem;}
+.hstat{text-align:center;}
+.hstat-n{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);}
+.hstat-l{font-size:11px;color:rgba(201,168,76,0.5);letter-spacing:1px;}
+
+/* CONTENT SECTIONS — cream */
+.sec{display:none;padding:2rem 1.5rem 3rem;max-width:940px;margin:0 auto;}
+.sec.on{display:block;animation:fi 0.25s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.stitle{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--muted-dark);text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(58,48,32,0.15);}
+.card{background:#fff;border:0.5px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1.25rem;}
+.btn{padding:8px 22px;background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:#7A5C10;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;border-radius:99px;cursor:pointer;transition:all 0.2s;}
+.btn:hover{background:rgba(201,168,76,0.3);}
+/* Hero buttons stay gold on dark */
+.hero .btn{color:var(--gold);border-color:var(--gold);background:rgba(201,168,76,0.12);}
+.hero .btn:hover{background:rgba(201,168,76,0.25);}
+
+/* ALPHABET */
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;}
+.ac{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:12px 8px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;}
+.ac:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);transform:translateY(-2px);}
+.ac.sel{border-color:var(--gold);border-width:1.5px;background:rgba(201,168,76,0.08);}
+.ac.ok{border-color:var(--ok);background:rgba(74,140,92,0.06);}
+.ah{font-size:32px;color:#8A6B1A;direction:rtl;line-height:1.2;display:block;}
+.an{font-family:'Cinzel',serif;font-size:10px;color:var(--text-body);letter-spacing:1px;margin-top:4px;}
+.as{font-size:11px;color:var(--muted);margin-top:2px;}
+.anum{position:absolute;top:5px;right:7px;font-size:9px;color:var(--gold);opacity:0.7;font-family:'Cinzel',serif;}
+.achk{position:absolute;top:5px;left:7px;font-size:10px;color:var(--ok);}
+.adet{background:#fff;border:1px solid rgba(201,168,76,0.4);border-radius:var(--r);padding:1.5rem;margin:1rem 0 1.5rem;min-height:80px;}
+.adet-empty{color:var(--muted);font-style:italic;font-size:15px;}
+.adet-heb{font-size:50px;color:#8A6B1A;direction:rtl;}
+.adet-row{display:flex;gap:2rem;margin-top:0.75rem;flex-wrap:wrap;}
+.adet-item label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:2px;}
+.adet-item span{font-size:16px;color:var(--text-body);}
+.mlbtn{margin-top:0.75rem;padding:6px 16px;background:rgba(74,140,92,0.1);border:1px solid var(--ok);color:#2D6B40;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;border-radius:99px;cursor:pointer;}
+
+/* VOWELS */
+.vt{width:100%;border-collapse:collapse;}
+.vt th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted-dark);padding:10px 12px;text-align:left;border-bottom:1px solid rgba(58,48,32,0.15);}
+.vt td{padding:11px 12px;border-bottom:1px solid rgba(58,48,32,0.08);color:var(--text-body);font-size:15px;}
+.vt tr:hover td{background:rgba(201,168,76,0.06);}
+.vs{font-family:'Cinzel',serif;font-size:17px;color:#8A6B1A;}
+.vsign{font-size:20px;direction:rtl;}
+.vnote{background:rgba(201,168,76,0.08);border-left:3px solid var(--gold);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-top:1.5rem;font-size:14px;color:var(--text-sec);font-style:italic;line-height:1.7;}
+
+/* YOUTUBE */
+.yt-intro{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.yt-icon{font-size:30px;flex-shrink:0;}
+.yt-txt{font-size:14px;color:var(--text-sec);line-height:1.6;}
+.yt-embed{background:#fff;border:1px solid rgba(58,48,32,0.15);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem;display:none;}
+.yt-embed.on{display:block;}
+.yt-embed iframe{width:100%;aspect-ratio:16/9;border:none;display:block;}
+.yt-etitle{padding:0.6rem 1rem;font-family:'Cinzel',serif;font-size:11px;color:var(--muted-dark);letter-spacing:1px;}
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:1.5rem;}
+.yc{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.yc:hover{border-color:var(--gold);transform:translateY(-2px);}
+.yt-thumb{width:100%;aspect-ratio:16/9;background:var(--dark3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;}
+.yt-play{width:44px;height:44px;background:rgba(255,30,30,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;}
+.yc-body{padding:10px 12px;}
+.yc-title{font-family:'Cinzel',serif;font-size:11px;color:var(--text-body);letter-spacing:0.5px;margin-bottom:3px;}
+.yc-desc{font-size:12px;color:var(--muted);}
+.ylvl{display:inline-block;padding:2px 9px;border-radius:99px;font-size:9px;font-family:'Cinzel',serif;letter-spacing:1px;margin-top:5px;}
+.lv-b{background:rgba(74,140,92,0.1);color:#2D6B40;border:0.5px solid var(--ok);}
+.lv-i{background:rgba(201,168,76,0.1);color:#7A5C10;border:0.5px solid var(--gold);}
+.yt-add{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1.25rem;margin-top:0.5rem;}
+.yt-add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:0.75rem;}
+
+/* PLAN */
+.plan-sum{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1.25rem;margin-bottom:1.5rem;}
+.plan-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.plan-lbl{font-size:14px;color:var(--text-sec);}
+.plan-val{font-family:'Cinzel',serif;font-size:14px;color:#8A6B1A;}
+.pbar{height:5px;background:rgba(58,48,32,0.1);border-radius:3px;overflow:hidden;margin-top:8px;}
+.pbar-f{height:100%;background:var(--gold);border-radius:3px;transition:width 0.5s;}
+.pw{margin-bottom:1.5rem;}
+.pw-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--muted-dark);margin-bottom:0.75rem;display:flex;align-items:center;gap:10px;}
+.pw-title::after{content:'';flex:1;height:1px;background:rgba(58,48,32,0.12);}
+.pd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.pday{background:#fff;border:1px solid rgba(58,48,32,0.1);border-radius:8px;padding:8px 4px;text-align:center;}
+.pday.done{border-color:var(--ok);background:rgba(74,140,92,0.06);}
+.pday.today{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.pday-n{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.pday-t{font-size:10px;color:var(--text-sec);line-height:1.4;}
+.pday-c{font-size:13px;margin-top:4px;cursor:pointer;}
+
+/* EXERCISES */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:1.5rem;}
+.ec{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all 0.2s;text-align:center;}
+.ec:hover{border-color:var(--gold);background:rgba(201,168,76,0.04);}
+.ec.aex{border-color:var(--gold);border-width:1.5px;background:rgba(201,168,76,0.08);}
+.ec-icon{font-size:24px;margin-bottom:6px;}
+.ec-name{font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;color:var(--text-body);}
+.ec-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+.ec-sc{font-size:10px;color:#8A6B1A;margin-top:3px;font-family:'Cinzel',serif;}
+.qa{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1.5rem;min-height:250px;}
+.qp{font-size:clamp(28px,5vw,58px);color:#8A6B1A;text-align:center;direction:rtl;margin-bottom:0.75rem;line-height:1.2;}
+.qpm{font-size:18px;color:var(--text-sec);text-align:center;margin-bottom:1.25rem;font-style:italic;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.qo{padding:11px 14px;border:1px solid rgba(58,48,32,0.15);border-radius:8px;background:#fff;color:var(--text-body);font-family:'EB Garamond',serif;font-size:15px;cursor:pointer;transition:all 0.2s;text-align:left;}
+.qo:hover:not(:disabled){border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.qo.ok{border-color:var(--ok);background:rgba(74,140,92,0.1);color:#2D6B40;}
+.qo.bad{border-color:var(--bad);background:rgba(140,58,58,0.08);color:#8C3A3A;}
+.qo:disabled{cursor:default;}
+.qfeed{text-align:center;margin-top:0.75rem;font-size:14px;min-height:20px;}
+.qfeed.ok{color:#2D6B40;}
+.qfeed.bad{color:#8C3A3A;}
+.qnext{display:block;margin:1rem auto 0;padding:8px 24px;background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:#7A5C10;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;border-radius:99px;cursor:pointer;}
+.qinput{width:100%;padding:12px;background:var(--cream-bg);border:1px solid rgba(58,48,32,0.2);border-radius:8px;color:var(--text-body);font-family:'EB Garamond',serif;font-size:16px;outline:none;text-align:center;margin-bottom:10px;}
+.qinput:focus{border-color:var(--gold);}
+.qsub{padding:8px 24px;background:rgba(201,168,76,0.15);border:1px solid var(--gold);color:#7A5C10;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;border-radius:99px;cursor:pointer;display:block;margin:0 auto;}
+.pb{height:3px;background:rgba(58,48,32,0.1);border-radius:2px;margin-bottom:1rem;overflow:hidden;}
+.pbf{height:100%;background:var(--gold);border-radius:2px;transition:width 0.4s;}
+.qct{font-size:11px;color:var(--muted);text-align:right;margin-bottom:0.3rem;font-family:'Cinzel',serif;}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0.75rem;}
+.mi{padding:10px 12px;border:1px solid rgba(58,48,32,0.12);border-radius:8px;background:var(--cream-bg);color:var(--text-body);font-size:15px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.mi:hover{border-color:var(--gold);}
+.mi.sel{border-color:var(--gold);background:rgba(201,168,76,0.1);}
+.mi.mat{border-color:var(--ok);background:rgba(74,140,92,0.1);color:#2D6B40;cursor:default;}
+.mi.wm{border-color:var(--bad);animation:sk 0.3s;}
+@keyframes sk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ol{font-size:10px;letter-spacing:2px;color:var(--muted);text-align:center;margin-bottom:4px;font-family:'Cinzel',serif;}
+.oa{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:50px;border:1.5px dashed rgba(201,168,76,0.4);border-radius:8px;padding:8px;margin-bottom:6px;}
+.ob{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:50px;padding:8px;}
+.ot{padding:8px 14px;border:1px solid rgba(201,168,76,0.5);border-radius:8px;background:#fff;color:#8A6B1A;font-size:20px;cursor:pointer;direction:rtl;transition:all 0.15s;}
+.ot:hover{background:rgba(201,168,76,0.1);}
+
+/* SCORES */
+.sov{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin-bottom:1.5rem;}
+.sc{background:#fff;border:1px solid rgba(58,48,32,0.12);border-radius:var(--r);padding:1rem;text-align:center;}
+.sn{font-family:'Cinzel',serif;font-size:24px;color:#8A6B1A;}
+.sl{font-size:11px;color:var(--muted);margin-top:2px;}
+.sb{height:3px;background:rgba(58,48,32,0.1);border-radius:2px;margin-top:7px;overflow:hidden;}
+.sbf{height:100%;background:var(--gold);border-radius:2px;}
+
+@media(max-width:620px){.ag{grid-template-columns:repeat(3,1fr);}.qopts{grid-template-columns:1fr;}.tabs{display:none;}.pd{grid-template-columns:repeat(4,1fr);}.hero-heb{font-size:36px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')">
+    <span class="logo-heb">עברית</span>
+    <span class="logo-mn">БИБЛИЙН ЕВРЕЙ ХЭЛ</span>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="go('home')">Нүүр</button>
+    <button class="tab" onclick="go('alpha')">Үсэг</button>
+    <button class="tab" onclick="go('vowels')">Эгшиг</button>
+    <button class="tab" onclick="go('lessons')">Хичээл</button>
+    <button class="tab" onclick="go('ex')">Дасгал</button>
+    <button class="tab" onclick="go('plan')">Төлөвлөгөө</button>
+    <button class="tab" onclick="go('scores')">Оноо</button>
+  </div>
+  <div class="badge" id="tbadge">⭐ 0</div>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="p-home" style="display:block;">
+  <div class="hero-bg">אבגדהוזחטיכלמנסעפצקרשת</div>
+  <div class="hero-heb">אבגדהוזחט</div>
+  <div class="hero-title">Библийн Еврей Хэл</div>
+  <div class="hero-sub">Монгол хэлтнүүдэд зориулсан интерактив сургалтын платформ</div>
+  <div class="hero-div"></div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n" id="st-l">0</div><div class="hstat-l">ЦЭЭЖИЛСЭН ҮСЭГ</div></div>
+    <div class="hstat"><div class="hstat-n" id="st-p">0</div><div class="hstat-l">НИЙТ ОНОО</div></div>
+    <div class="hstat"><div class="hstat-n" id="st-d">0</div><div class="hstat-l">ХИЧЭЭЛСЭН ӨДӨР</div></div>
+    <div class="hstat"><div class="hstat-n">22</div><div class="hstat-l">НИЙТ ҮСЭГ</div></div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+    <button class="btn" onclick="go('alpha')">Үсэг судлах →</button>
+    <button class="btn" onclick="go('ex')">Дасгал эхлэх →</button>
+    <button class="btn" onclick="go('lessons')">YouTube хичээл →</button>
+  </div>
+</div>
+
+<!-- ALPHABET -->
+<div id="p-alpha" class="sec">
+  <div class="stitle">22 Үсэг · האלפבית</div>
+  <div class="adet" id="adet"><span class="adet-empty">← Үсэг дээр дарж дэлгэрэнгүй харна уу</span></div>
+  <div class="ag" id="ag"></div>
+</div>
+
+<!-- VOWELS -->
+<div id="p-vowels" class="sec">
+  <div class="stitle">Эгшгүүд · הניקוד</div>
+  <table class="vt">
+    <thead><tr><th>Дуудлага</th><th>Богино нэр</th><th>Тэмдэг</th><th>Урт нэр</th><th>Тэмдэг</th></tr></thead>
+    <tbody id="vtb"></tbody>
+  </table>
+  <div class="vnote">⚠️ Еврей хэлд эгшгийн тэмдгүүд гийгүүлэгчийн доор бичигддэг. Жишээ: בַּ = "Ба" (Бэт + Патах)</div>
+</div>
+
+<!-- LESSONS -->
+<div id="p-lessons" class="sec">
+  <div class="stitle">YouTube хичээлүүд · שיעורים</div>
+  <div class="yt-intro card" style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+    <div class="yt-icon">▶️</div>
+    <div class="yt-txt">Доорх хичээлүүд нь еврей хэлний үсэг, дуудлага, эгшгийг монголоор тайлбарласан үнэгүй хичээлүүд. Хичээл дарахад шууд тоглуулна.</div>
+  </div>
+  <div class="yt-embed" id="ytembed">
+    <div class="yt-etitle" id="ytetitle"></div>
+    <iframe id="ytif" src="" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+  </div>
+  <div class="yg" id="yg"></div>
+  <div class="yt-add card">
+    <div class="stitle" style="margin-bottom:0.5rem;">Шинэ хичээл нэмэх</div>
+    <div class="yt-add-row">
+      <input id="ytu" class="qinput" style="flex:1;margin:0;min-width:180px;" placeholder="YouTube линк...">
+      <input id="ytt" class="qinput" style="flex:1;margin:0;min-width:140px;" placeholder="Хичээлийн нэр...">
+      <button class="btn" onclick="addYT()" style="white-space:nowrap;">+ Нэмэх</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXERCISES -->
+<div id="p-ex" class="sec">
+  <div class="stitle">10 Төрлийн дасгал · תרגילים</div>
+  <div class="eg" id="eg"></div>
+  <div class="qa" id="qa"><div style="text-align:center;color:var(--muted);font-style:italic;padding:2rem;">Дасгал сонгоно уу</div></div>
+</div>
+
+<!-- PLAN -->
+<div id="p-plan" class="sec">
+  <div class="stitle">Судалгааны төлөвлөгөө · תוכנית לימוד</div>
+  <div class="plan-sum" id="plsum"></div>
+  <div id="plweeks"></div>
+</div>
+
+<!-- SCORES -->
+<div id="p-scores" class="sec">
+  <div class="stitle">Миний оноо · הניקוד שלי</div>
+  <div class="sov" id="sov"></div>
+  <div class="eg" id="sg" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));"></div>
+  <button class="btn" onclick="resetAll()" style="margin-top:1rem;">↺ Дахин эхлэх</button>
+</div>
+
+<script>
+const L=[
+  {n:1,h:'א',nm:'Алэф',s:'дуугүй/А',v:1,note:'Хамгийн эхний үсэг. Өөрөө дуугүй, зөвхөн эгшиг авдаг.'},
+  {n:2,h:'ב',nm:'Бэт/Вэт',s:'Б/В',v:2,note:'Дагагтай (ּ) бол Б, дагаггүй бол В дуудагдана.'},
+  {n:3,h:'ג',nm:'Гимэл',s:'Г',v:3,note:'Монгол Г-тэй адил дуудагдана.'},
+  {n:4,h:'ד',nm:'Далэт',s:'Д',v:4,note:'Монгол Д-тэй адил.'},
+  {n:5,h:'ה',nm:'Хэй',s:'Х',v:5,note:'Үгийн эхэнд Х дуудагдана. Үгийн төгсгөлд чимээгүй байж болно.'},
+  {n:6,h:'ו',nm:'Вав',s:'В/У/О',v:6,note:'Гийгүүлэгчид В, эгшгид У эсвэл О болно.'},
+  {n:7,h:'ז',nm:'Заийн',s:'З',v:7,note:'Монгол З-тэй адил.'},
+  {n:8,h:'ח',nm:'Хэт',s:'Х (хоолой)',v:8,note:'Хоолойн гүнээс гарах Х дуу. Германы "Bach" гэх мэт.'},
+  {n:9,h:'ט',nm:'Тэт',s:'Т',v:9,note:'Монгол Т-тэй адил. Таав-аас ялгаатай гарал үүсэлтэй.'},
+  {n:10,h:'י',nm:'Ёод',s:'Й',v:10,note:'Хамгийн жижиг үсэг. Монгол Й-тэй адил.'},
+  {n:11,h:'כ',nm:'Каф/Хаф',s:'К/Х',v:20,note:'Дагагтай Каф (К), дагаггүй Хаф (Х). Төгсгөлийн хэлбэр: ך'},
+  {n:12,h:'ל',nm:'Ламэд',s:'Л',v:30,note:'Монгол Л-тэй адил. Цагаан толгойн хамгийн өндөр үсэг.'},
+  {n:13,h:'מ',nm:'Мэм',s:'М',v:40,note:'Монгол М-тэй адил. Төгсгөлийн хэлбэр: ם'},
+  {n:14,h:'נ',nm:'Нун',s:'Н',v:50,note:'Монгол Н-тэй адил. Төгсгөлийн хэлбэр: ן'},
+  {n:15,h:'ס',nm:'Самэх',s:'С',v:60,note:'Монгол С-тэй адил.'},
+  {n:16,h:'ע',nm:'Аеин',s:'дуугүй',v:70,note:'Алэф шиг дуугүй. Хоолойн гүнд үүсдэг тусгай дуу.'},
+  {n:17,h:'פ',nm:'Пэй/Фэй',s:'П/Ф',v:80,note:'Дагагтай П, дагаггүй Ф. Төгсгөлийн хэлбэр: ף'},
+  {n:18,h:'צ',nm:'Сади',s:'Ц',v:90,note:'Монгол Ц-тэй адил. Төгсгөлийн хэлбэр: ץ'},
+  {n:19,h:'ק',nm:'Коф',s:'К',v:100,note:'Хоолойн гүнээс гарах К дуу.'},
+  {n:20,h:'ר',nm:'Рэш',s:'Р',v:200,note:'Умарласан Р дуу. Францын Р-тэй төстэй.'},
+  {n:21,h:'ש',nm:'Шин/Син',s:'Ш/С',v:300,note:'Баруун цэгтэй (שׁ) Ш, зүүн цэгтэй (שׂ) С.'},
+  {n:22,h:'ת',nm:'Таав',s:'Т',v:400,note:'Цагаан толгойн сүүлчийн үсэг. Монгол Т-тэй адил.'},
+];
+const V=[
+  {s:'А',sh:'Патах',ss:'( ַ )',lo:'Камэц',ls:'( ָ )'},
+  {s:'Э',sh:'Сэгол',ss:'( ֶ )',lo:'Цэрэ',ls:'( ֵ )'},
+  {s:'И',sh:'Хирэк',ss:'( ִ )',lo:'Хирэк Юд',ls:'( ִי )'},
+  {s:'О',sh:'Камэц Хатуф',ss:'( ָ )',lo:'Холэм',ls:'( ֹ )'},
+  {s:'У',sh:'Кибуц',ss:'( ֻ )',lo:'Шурэк',ls:'( וּ )'},
+];
+const EX=[
+  {id:'mn-n',ico:'🔤',nm:'Үсэг → Нэр',ds:'Монгол нэрийг олоорой'},
+  {id:'mn-h',ico:'🔍',nm:'Нэр → Үсэг',ds:'Еврей үсэг олоорой'},
+  {id:'mn-s',ico:'🔊',nm:'Үсэг → Дуудлага',ds:'Дуудлага сонгоорой'},
+  {id:'ms-h',ico:'🎯',nm:'Дуудлага → Үсэг',ds:'Үсэг олоорой'},
+  {id:'mg',ico:'🔢',nm:'Тоон утга',ds:'Тоог сонгоорой'},
+  {id:'tn',ico:'✍️',nm:'Нэр бич',ds:'Монголоор бичоорой'},
+  {id:'tv',ico:'🔢',nm:'Тоо бич',ds:'Тоог бичоорой'},
+  {id:'ord',ico:'🔀',nm:'Дараалал',ds:'Цагаан толгойг эрэмбэл'},
+  {id:'mat',ico:'🔗',nm:'Тааруулах',ds:'Үсэг нэртэй тааруул'},
+  {id:'vmc',ico:'🎵',nm:'Эгшиг',ds:'Эгшгийн нэр олоорой'},
+];
+const PLAN=[
+  {w:1,t:'1-р долоо хоног — Алэф-Юд (1–10)',days:[
+    {d:'Да',t:'Алэф, Бэт, Гимэл'},{d:'Мя',t:'Далэт, Хэй, Вав'},
+    {d:'Лх',t:'Заийн, Хэт, Тэт'},{d:'Пү',t:'Ёод — давтах'},
+    {d:'Ба',t:'Дасгал 1-4'},{d:'Бя',t:'Видео хичээл'},{d:'Ня',t:'Амралт'},
+  ]},
+  {w:2,t:'2-р долоо хоног — Каф-Аеин (11–16)',days:[
+    {d:'Да',t:'Каф, Ламэд'},{d:'Мя',t:'Мэм, Нун'},
+    {d:'Лх',t:'Самэх, Аеин'},{d:'Пү',t:'Давтах 1-16'},
+    {d:'Ба',t:'Дасгал 5-7'},{d:'Бя',t:'Тааруулах тоглоом'},{d:'Ня',t:'Амралт'},
+  ]},
+  {w:3,t:'3-р долоо хоног — Пэй-Таав + Эгшиг',days:[
+    {d:'Да',t:'Пэй, Сади'},{d:'Мя',t:'Коф, Рэш'},
+    {d:'Лх',t:'Шин, Таав'},{d:'Пү',t:'Эгшиг А,Э'},
+    {d:'Ба',t:'Эгшиг И,О,У'},{d:'Бя',t:'Бүх дасгал'},{d:'Ня',t:'Шалгалт'},
+  ]},
+];
+
+let sc=JSON.parse(localStorage.getItem('hsc')||'{}');
+let tp=parseInt(localStorage.getItem('htp')||'0');
+let ll=JSON.parse(localStorage.getItem('hll')||'[]');
+let pd=JSON.parse(localStorage.getItem('hpd')||'{}');
+let days=parseInt(localStorage.getItem('hdays')||'0');
+let YTL=JSON.parse(localStorage.getItem('hyt')||'[]');
+if(!YTL.length)YTL=[{u:'https://www.youtube.com/embed/8fkYWW4i40k',t:'Еврей хэлний танилцуулга',d:'Библийн еврей хэл — анхны хичээл',l:'beginner'}];
+
+let curEx=null,ans=false,qc=0;
+
+function save(){
+  localStorage.setItem('hsc',JSON.stringify(sc));
+  localStorage.setItem('htp',tp.toString());
+  localStorage.setItem('hll',JSON.stringify(ll));
+  localStorage.setItem('hpd',JSON.stringify(pd));
+  localStorage.setItem('hyt',JSON.stringify(YTL));
+  localStorage.setItem('hdays',days.toString());
+  upd();
+}
+function upd(){
+  document.getElementById('tbadge').textContent='⭐ '+tp;
+  document.getElementById('st-l').textContent=ll.length;
+  document.getElementById('st-p').textContent=tp;
+  document.getElementById('st-d').textContent=days;
+}
+
+function go(nm){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('p-home').style.display='none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  if(nm==='home'){document.getElementById('p-home').style.display='block';}
+  else{const el=document.getElementById('p-'+nm);if(el)el.classList.add('on');}
+  const map={home:'Нүүр',alpha:'Үсэг',vowels:'Эгшиг',lessons:'Хичээл',ex:'Дасгал',plan:'Төлөвлөгөө',scores:'Оноо'};
+  document.querySelectorAll('.tab').forEach(t=>{if(t.textContent===map[nm])t.classList.add('on');});
+  if(nm==='scores')rscores();
+  if(nm==='plan')rplan();
+}
+
+// ALPHABET
+function balpha(){
+  document.getElementById('ag').innerHTML=L.map((l,i)=>`
+    <div class="ac${ll.includes(l.n)?' ok':''}" id="ac${i}" onclick="slet(${i})">
+      <span class="anum">${l.v}</span>
+      ${ll.includes(l.n)?'<span class="achk">✓</span>':''}
+      <span class="ah">${l.h}</span>
+      <div class="an">${l.nm}</div>
+      <div class="as">${l.s}</div>
+    </div>`).join('');
+}
+function slet(i){
+  document.querySelectorAll('.ac').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('ac'+i).classList.add('sel');
+  const l=L[i];const lnd=ll.includes(l.n);
+  document.getElementById('adet').innerHTML=`
+    <div style="display:flex;align-items:flex-start;gap:2rem;flex-wrap:wrap;">
+      <div class="adet-heb">${l.h}</div>
+      <div style="flex:1;">
+        <div class="adet-row">
+          <div class="adet-item"><label>Монгол нэр</label><span>${l.nm}</span></div>
+          <div class="adet-item"><label>Дуудлага</label><span>${l.s}</span></div>
+          <div class="adet-item"><label>Тоон утга</label><span style="color:var(--gold)">${l.v}</span></div>
+          <div class="adet-item"><label>Дараалал</label><span>${l.n}-р үсэг</span></div>
+        </div>
+        <p style="font-size:13px;color:var(--cream2);margin-top:0.75rem;line-height:1.6;font-style:italic;">${l.note}</p>
+        <button class="mlbtn" onclick="mlearn(${l.n},${i})">${lnd?'✓ Цээжилсэн':'Цээжиллээ гэж тэмдэглэх'}</button>
+      </div>
+    </div>`;
+}
+function mlearn(n,i){
+  if(!ll.includes(n)){ll.push(n);tp+=10;days=Math.max(days,1);}
+  save();balpha();slet(i);
+}
+
+// VOWELS
+function bvowels(){
+  document.getElementById('vtb').innerHTML=V.map(v=>`
+    <tr>
+      <td class="vs">${v.s}</td><td>${v.sh}</td><td class="vsign">${v.ss}</td>
+      <td>${v.lo}</td><td class="vsign">${v.ls}</td>
+    </tr>`).join('');
+}
+
+// YOUTUBE
+function byt(){
+  document.getElementById('yg').innerHTML=YTL.map((v,i)=>`
+    <div class="yc" onclick="playyt(${i})">
+      <div class="yt-thumb">
+        <div class="yt-play">▶</div>
+        <span style="font-size:10px;color:var(--muted);font-family:'Cinzel',serif;letter-spacing:1px;">ТОГЛУУЛАХ</span>
+      </div>
+      <div class="yc-body">
+        <div class="yc-title">${v.t}</div>
+        <div class="yc-desc">${v.d||''}</div>
+        <span class="ylvl ${v.l==='beginner'?'lv-b':'lv-i'}">${v.l==='beginner'?'АНХАН':'ДУНД'}</span>
+      </div>
+    </div>`).join('');
+}
+function playyt(i){
+  const v=YTL[i];let src=v.u;
+  if(src.includes('youtu.be/')){src='https://www.youtube.com/embed/'+src.split('youtu.be/')[1].split('?')[0];}
+  else if(src.includes('watch?v=')){src='https://www.youtube.com/embed/'+src.split('watch?v=')[1].split('&')[0];}
+  document.getElementById('ytif').src=src+'?autoplay=1';
+  document.getElementById('ytetitle').textContent=v.t;
+  const em=document.getElementById('ytembed');em.classList.add('on');
+  em.scrollIntoView({behavior:'smooth',block:'start'});
+  days++;save();
+}
+function addYT(){
+  const u=document.getElementById('ytu').value.trim();
+  const t=document.getElementById('ytt').value.trim()||'Хичээл '+(YTL.length+1);
+  if(!u)return;
+  YTL.push({u,t,d:'',l:'beginner'});
+  document.getElementById('ytu').value='';document.getElementById('ytt').value='';
+  save();byt();
+}
+
+// PLAN
+function rplan(){
+  const done=Object.values(pd).filter(Boolean).length;
+  const total=PLAN.reduce((s,w)=>s+w.days.filter(d=>d.t!=='Амралт').length,0);
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('plsum').innerHTML=`
+    <div class="plan-row"><span class="plan-lbl">Нийт ахиц</span><span class="plan-val">${pct}%</span></div>
+    <div class="plan-row"><span class="plan-lbl">Гүйцэтгэсэн</span><span class="plan-val">${done}/${total} өдөр</span></div>
+    <div class="plan-row"><span class="plan-lbl">Цээжилсэн үсэг</span><span class="plan-val">${ll.length}/22</span></div>
+    <div class="pbar"><div class="pbar-f" style="width:${pct}%"></div></div>`;
+  document.getElementById('plweeks').innerHTML=PLAN.map(w=>`
+    <div class="pw">
+      <div class="pw-title">${w.t}</div>
+      <div class="pd">
+        ${w.days.map((d,di)=>{
+          const k=`w${w.w}d${di}`;const dn=pd[k];const rest=d.t==='Амралт';
+          return `<div class="pday${dn?' done':''}${rest?' done':''}">
+            <div class="pday-n">${d.d}</div>
+            <div class="pday-t">${d.t}</div>
+            ${!rest?`<div class="pday-c" onclick="tday('${k}')">${dn?'✅':'⬜'}</div>`:'<div style="margin-top:4px;font-size:10px;color:var(--muted);">🕊</div>'}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+function tday(k){
+  pd[k]=!pd[k];
+  if(pd[k]){tp+=3;days++;}else{tp=Math.max(0,tp-3);}
+  save();rplan();
+}
+
+// EXERCISES
+function bex(){
+  document.getElementById('eg').innerHTML=EX.map(e=>{
+    const s=sc[e.id]||{d:0,c:0};const pct=s.d?Math.round(s.c/s.d*100):0;
+    return `<div class="ec" id="ec-${e.id}" onclick="sex('${e.id}')">
+      <div class="ec-icon">${e.ico}</div>
+      <div class="ec-name">${e.nm}</div>
+      <div class="ec-desc">${e.ds}</div>
+      ${s.d?`<div class="ec-sc">${pct}% (${s.d})</div>`:''}
+    </div>`;
+  }).join('');
+}
+function sex(id){
+  curEx=id;qc=0;ans=false;
+  document.querySelectorAll('.ec').forEach(c=>c.classList.remove('aex'));
+  document.getElementById('ec-'+id).classList.add('aex');
+  nq();
+}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>[...a].sort(()=>Math.random()-0.5);
+function nq(){
+  qc++;ans=false;
+  if(curEx==='mn-n')mc(()=>rnd(L),l=>`<div class="qp">${l.h}</div>`,l=>l.nm,'nm',L);
+  else if(curEx==='mn-h')mc(()=>rnd(L),l=>`<div class="qpm">${l.nm}</div>`,l=>l.h,'h',L);
+  else if(curEx==='mn-s')mc(()=>rnd(L),l=>`<div class="qp">${l.h}</div>`,l=>l.s,'s',L);
+  else if(curEx==='ms-h')mc(()=>rnd(L.filter(x=>x.s!=='дуугүй')),l=>`<div class="qpm">${l.s}</div>`,l=>l.h,'h',L);
+  else if(curEx==='mg')mc(()=>rnd(L),l=>`<div class="qp">${l.h}</div>`,l=>l.v.toString(),'v',L);
+  else if(curEx==='tn')ty(rnd(L),'nm',l=>`<div class="qp">${l.h}</div>`,'Монгол нэрийг бичнэ үү');
+  else if(curEx==='tv')ty(rnd(L),'v',l=>`<div class="qp">${l.h}</div>`,'Тоон утгыг бичнэ үү');
+  else if(curEx==='ord')rord();
+  else if(curEx==='mat')rmat();
+  else if(curEx==='vmc')rvmc();
+}
+function ap(id,c){
+  if(!sc[id])sc[id]={d:0,c:0};
+  sc[id].d++;if(c){sc[id].c++;tp+=5;}
+  save();bex();
+}
+function mc(gc,pf,vf,key,pool){
+  const cor=gc();
+  const wr=shuf(pool.filter(l=>vf(l)!==vf(cor))).slice(0,3);
+  const opts=shuf([cor,...wr]);
+  document.getElementById('qa').innerHTML=`
+    <div class="qct">Асуулт ${qc}</div>
+    <div class="pb"><div class="pbf" style="width:${Math.min(qc*10,100)}%"></div></div>
+    ${pf(cor)}
+    <div class="qopts">
+      ${opts.map(o=>`<button class="qo" onclick="chk(this,'${vf(o).toString().replace(/'/g,"\\'")}','${vf(cor).toString().replace(/'/g,"\\'")}','${curEx}')">${vf(o)}</button>`).join('')}
+    </div>
+    <div class="qfeed" id="qf"></div>`;
+}
+function chk(btn,ch,cor,id){
+  if(ans)return;ans=true;const ok=ch===cor;ap(id,ok);
+  document.querySelectorAll('.qo').forEach(b=>{if(b.textContent.trim()===cor)b.classList.add('ok');b.disabled=true;});
+  if(!ok)btn.classList.add('bad');
+  const f=document.getElementById('qf');f.textContent=ok?'✓ Зөв! +5 оноо':'✗ Зөв хариу тодойрч байна.';
+  f.className='qfeed '+(ok?'ok':'bad');
+  setTimeout(nq,1400);
+}
+function ty(cor,key,pf,hint){
+  document.getElementById('qa').innerHTML=`
+    <div class="qct">Асуулт ${qc}</div>
+    <div class="pb"><div class="pbf" style="width:${Math.min(qc*10,100)}%"></div></div>
+    ${pf(cor)}
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:8px;">${hint}</p>
+    <input class="qinput" id="qi" placeholder="Хариугаа бичнэ үү..." onkeydown="if(event.key==='Enter')cht('${key}','${cor[key]}','${curEx}')">
+    <button class="qsub" onclick="cht('${key}','${cor[key]}','${curEx}')">Шалгах →</button>
+    <div class="qfeed" id="qf"></div>`;
+  document.getElementById('qi').focus();
+}
+function cht(key,cor,id){
+  if(ans)return;
+  const val=document.getElementById('qi').value.trim().toLowerCase();
+  const ok=val===cor.toString().toLowerCase();
+  ans=true;ap(id,ok);
+  document.getElementById('qi').style.borderColor=ok?'var(--ok)':'var(--bad)';
+  const f=document.getElementById('qf');f.textContent=ok?'✓ Зөв! +5 оноо':'✗ Зөв хариу: '+cor;
+  f.className='qfeed '+(ok?'ok':'bad');setTimeout(nq,1600);
+}
+function rord(){
+  const st=Math.floor(Math.random()*16);const sl=L.slice(st,st+5);
+  const sf=shuf(sl);window._oc=sl.map(l=>L.indexOf(l));
+  document.getElementById('qa').innerHTML=`
+    <div class="qct">Асуулт ${qc}</div>
+    <div class="pb"><div class="pbf" style="width:${Math.min(qc*10,100)}%"></div></div>
+    <p class="qpm" style="font-size:14px;">Цагаан толгойн зөв дарааллаар эрэмбэлнэ үү</p>
+    <div class="ol">Зөв дараалал</div>
+    <div class="oa" id="ot"></div>
+    <div class="ol">Үсгүүд</div>
+    <div class="ob" id="ob">
+      ${sf.map(l=>`<div class="ot" data-i="${L.indexOf(l)}" onclick="plo(this)">${l.h}</div>`).join('')}
+    </div>
+    <div class="qfeed" id="qf"></div>`;
+}
+function plo(tile){
+  const t=document.getElementById('ot'),b=document.getElementById('ob');
+  tile.parentElement===b?t.appendChild(tile):b.appendChild(tile);
+  const pl=[...t.querySelectorAll('.ot')].map(x=>parseInt(x.dataset.i));
+  if(pl.length===window._oc.length){
+    const ok=pl.every((v,i)=>v===window._oc[i]);ap('ord',ok);
+    const f=document.getElementById('qf');f.textContent=ok?'✓ Зөв! +5 оноо':'✗ Дараалал буруу.';
+    f.className='qfeed '+(ok?'ok':'bad');ans=true;setTimeout(nq,1600);
+  }
+}
+function rmat(){
+  const pk=shuf(L).slice(0,5);
+  const hc=shuf(pk).map(l=>`<div class="mi" data-k="${l.n}" data-c="h" onclick="smat(this)">${l.h}</div>`).join('');
+  const nc=shuf(pk).map(l=>`<div class="mi" data-k="${l.n}" data-c="n" onclick="smat(this)">${l.nm}</div>`).join('');
+  document.getElementById('qa').innerHTML=`
+    <div class="qct">Асуулт ${qc}</div>
+    <div class="pb"><div class="pbf" style="width:${Math.min(qc*10,100)}%"></div></div>
+    <p class="qpm" style="font-size:14px;">Үсэг нэртэй тааруул</p>
+    <div class="mc"><div style="display:flex;flex-direction:column;gap:6px;">${hc}</div><div style="display:flex;flex-direction:column;gap:6px;">${nc}</div></div>
+    <div class="qfeed" id="qf"></div>`;
+  window._ms=null;window._mt=pk.length;window._md=0;
+}
+function smat(el){
+  if(el.classList.contains('mat'))return;
+  const prev=window._ms;
+  if(!prev){document.querySelectorAll('.mi.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');window._ms=el;return;}
+  if(prev===el){el.classList.remove('sel');window._ms=null;return;}
+  if(prev.dataset.c===el.dataset.c){prev.classList.remove('sel');el.classList.add('sel');window._ms=el;return;}
+  const ok=prev.dataset.k===el.dataset.k;
+  if(ok){
+    [prev,el].forEach(x=>{x.classList.remove('sel');x.classList.add('mat');});
+    window._ms=null;window._md++;
+    if(window._md===window._mt){ap('mat',true);const f=document.getElementById('qf');f.textContent='✓ Бүгдийг зөв тааруулав! +5 оноо';f.className='qfeed ok';ans=true;setTimeout(nq,1600);}
+  }else{
+    el.classList.add('wm');prev.classList.add('wm');ap('mat',false);
+    setTimeout(()=>{el.classList.remove('wm','sel');prev.classList.remove('wm','sel');window._ms=null;},700);
+  }
+}
+function rvmc(){
+  const cor=rnd(V);const wr=shuf(V.filter(v=>v.s!==cor.s)).slice(0,3);const opts=shuf([cor,...wr]);
+  document.getElementById('qa').innerHTML=`
+    <div class="qct">Асуулт ${qc}</div>
+    <div class="pb"><div class="pbf" style="width:${Math.min(qc*10,100)}%"></div></div>
+    <div class="qpm">Энэ эгшгийн нэрийг сонгоорой:</div>
+    <div class="qp">${cor.ss}</div>
+    <div class="qopts">
+      ${opts.map(o=>`<button class="qo" onclick="chk(this,'${o.sh}','${cor.sh}','vmc')">${o.sh} (${o.s})</button>`).join('')}
+    </div>
+    <div class="qfeed" id="qf"></div>`;
+}
+
+// SCORES
+function rscores(){
+  const pct=Math.round(ll.length/22*100);
+  document.getElementById('sov').innerHTML=`
+    <div class="sc"><div class="sn">${ll.length}/22</div><div class="sl">Цээжилсэн үсэг</div><div class="sb"><div class="sbf" style="width:${pct}%"></div></div></div>
+    <div class="sc"><div class="sn">${tp}</div><div class="sl">Нийт оноо</div></div>
+    <div class="sc"><div class="sn">${days}</div><div class="sl">Хичээлсэн өдөр</div></div>
+    <div class="sc"><div class="sn">${Object.values(sc).reduce((s,x)=>s+x.d,0)}</div><div class="sl">Нийт дасгал</div></div>`;
+  document.getElementById('sg').innerHTML=EX.map(e=>{
+    const s=sc[e.id]||{d:0,c:0};const pct=s.d?Math.round(s.c/s.d*100):0;
+    return `<div class="sc">
+      <div style="font-size:18px;margin-bottom:4px;">${e.ico}</div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">${e.nm}</div>
+      <div class="sn">${pct}%</div>
+      <div class="sl">${s.c}/${s.d} зөв</div>
+      <div class="sb"><div class="sbf" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+function resetAll(){
+  if(confirm('Бүх оноог устгах уу?')){
+    sc={};tp=0;ll=[];pd={};days=0;
+    ['hsc','htp','hll','hpd','hdays'].forEach(k=>localStorage.setItem(k,k==='hsc'||k==='hll'||k==='hpd'?'{}':'0'));
+    localStorage.setItem('hll','[]');localStorage.setItem('hpd','{}');
+    save();rscores();balpha();
+  }
+}
+
+// INIT
+balpha();bvowels();bex();byt();upd();
+</script>
+</body>
+</html>
